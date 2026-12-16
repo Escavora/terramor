@@ -1,0 +1,219 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: var(--background);
+}
+
+body {
+  color: #fff;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+#scene {
+  position: fixed;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#scene:active {
+  cursor: grabbing;
+}
+
+#ui {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+body.ready #ui {
+  opacity: 1;
+}
+
+.stats {
+  position: absolute;
+  top: calc(20px + env(safe-area-inset-top));
+  left: calc(22px + env(safe-area-inset-left));
+  text-shadow: 0 1px 12px var(--background);
+}
+
+.stats dt {
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgb(255 255 255 / 0.5);
+}
+
+.stats dd {
+  margin: 2px 0 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.stats b {
+  font-size: clamp(22px, 3vw, 32px);
+  font-weight: 650;
+}
+
+.stats span {
+  margin-left: 6px;
+  font-size: 12px;
+  color: rgb(255 255 255 / 0.4);
+}
+
+footer {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: calc(18px + env(safe-area-inset-bottom));
+  text-align: center;
+}
+
+#quote {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-size: clamp(15px, 2vw, 19px);
+  line-height: 1.5;
+  white-space: pre-line;
+  text-shadow: 0 1px 14px var(--background);
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    opacity 1s ease,
+    transform 1s ease;
+}
+
+#quote.show {
+  opacity: 1;
+  transform: none;
+}
+
+#hint {
+  margin-top: 12px;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: rgb(255 255 255 / 0.38);
+}
+
+.search {
+  position: absolute;
+  top: calc(20px + env(safe-area-inset-top));
+  right: calc(20px + env(safe-area-inset-right));
+  width: 280px;
+  pointer-events: auto;
+}
+
+#search-input {
+  width: 100%;
+  height: 42px;
+  padding: 0 16px;
+  border: 1px solid rgb(255 255 255 / 0.14);
+  border-radius: 999px;
+  outline: none;
+  background: rgb(14 7 22 / 0.78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #fff;
+  font: inherit;
+  font-size: 16px; /* below 16px iOS zooms the page on focus */
+  transition: border-color 0.2s ease;
+}
+
+#search-input::placeholder {
+  color: rgb(255 255 255 / 0.42);
+}
+
+#search-input:focus {
+  border-color: var(--accent);
+}
+
+#search-results {
+  margin-top: 6px;
+  padding: 6px;
+  list-style: none;
+  border: 1px solid rgb(255 255 255 / 0.1);
+  border-radius: 18px;
+  background: rgb(14 7 22 / 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+#search-results[hidden] {
+  display: none;
+}
+
+#search-results li {
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+#search-results li[aria-selected='true'] {
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+#search-results li.empty {
+  color: rgb(255 255 255 / 0.45);
+  cursor: default;
+}
+
+#place {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 30px;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-size: clamp(17px, 2.4vw, 23px);
+  color: var(--accent);
+  text-shadow: 0 1px 14px var(--background), 0 0 6px var(--background);
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+#place.show {
+  opacity: 1;
+}
+
+@media (max-width: 640px) {
+  .search {
+    top: calc(96px + env(safe-area-inset-top));
+    left: calc(20px + env(safe-area-inset-left));
+    width: auto;
+  }
+}
+
+#status {
+  position: fixed;
+  inset: auto 20px 50%;
+  text-align: center;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  color: var(--accent);
+  pointer-events: none;
+}
+
+body.ready #status {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #ui,
+  #quote {
+    transition: none;
+  }
+}

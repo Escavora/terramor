@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-visual" />
+    <meta name="theme-color" content="#07030c" />
+    <meta name="description" content="A globe written with “Opi Comel”." />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='7' fill='%23ff4f9a'/></svg>"
+    />
+    <title>terramor</title>
+  </head>
+  <body>
+    <canvas id="scene" aria-label="Interactive globe made of the words “Opi Comel”"></canvas>
+
+    <div id="ui">
+      <dl class="stats">
+        <dt data-copy="counter"></dt>
+        <dd><b id="count-sentences">0</b><span id="total-sentences"></span></dd>
+      </dl>
+
+      <div class="search">
+        <input
+          id="search-input"
+          type="search"
+          role="combobox"
+          autocomplete="off"
+          spellcheck="false"
+          enterkeyhint="search"
+          aria-autocomplete="list"
+          aria-expanded="false"
+          aria-controls="search-results"
+        />
+        <ul id="search-results" role="listbox" hidden></ul>
+      </div>
+
+      <footer>
+        <p id="place" aria-live="polite"></p>
+        <p id="quote"></p>
+        <p id="hint"></p>
+      </footer>
+    </div>
+
+    <p id="status" role="status"></p>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
