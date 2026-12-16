@@ -10,6 +10,7 @@ import { createControls } from './controls';
 import { createGlobe } from './globe';
 import { countryCode } from './countries';
 import { createCountryLookup, createLandMask, loadWorld } from './landmask';
+import { createMusic } from './music';
 import { createSearch } from './search';
 import { allPhrases, homePhrases, phrasesFor } from './words';
 import { feature } from 'topojson-client';
@@ -124,6 +125,7 @@ async function start() {
   });
 
   document.body.classList.add('ready');
+  createMusic($<HTMLButtonElement>('#music'));
 }
 
 start().catch((err) => {

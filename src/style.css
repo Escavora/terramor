@@ -171,6 +171,47 @@ footer {
   cursor: default;
 }
 
+#music {
+  position: absolute;
+  top: calc(19px + env(safe-area-inset-top));
+  right: calc(312px + env(safe-area-inset-right));
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid rgb(255 255 255 / 0.14);
+  border-radius: 50%;
+  background: rgb(14 7 22 / 0.78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: rgb(255 255 255 / 0.42);
+  cursor: pointer;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+#music[hidden] {
+  display: none;
+}
+
+#music:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+#music[aria-pressed='true'] {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+#music[aria-pressed='true'] .slash {
+  display: none;
+}
+
 #place {
   position: absolute;
   left: 0;
@@ -190,6 +231,10 @@ footer {
 }
 
 @media (max-width: 640px) {
+  #music {
+    right: calc(20px + env(safe-area-inset-right));
+  }
+
   .search {
     top: calc(96px + env(safe-area-inset-top));
     left: calc(20px + env(safe-area-inset-left));

@@ -47,7 +47,17 @@ export const config = {
     threshold: 0.3,
   },
 
+  music: {
+    enabled: true,
+    volume: 0.55, // 0 sampai 1
+    bpm: 80, // tempo lagu bawaan
+    // Isi dengan '/nama-file.mp3' (taruh filenya di folder public/) untuk pakai lagu sendiri
+    src: null as string | null,
+  },
+
   copy: {
+    musicOn: 'nyalain musik',
+    musicOff: 'matiin musik',
     counter: 'times written',
     quote: ['Every country says it differently.', 'Opi tetep comel.'],
     place: '{phrase} di {place}',
