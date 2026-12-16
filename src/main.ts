@@ -12,7 +12,7 @@ import { countryCode } from './countries';
 import { createCountryLookup, createLandMask, loadWorld } from './landmask';
 import { createMusic } from './music';
 import { createSearch } from './search';
-import { allPhrases, homePhrases, phrasesFor } from './words';
+import { allPhrases, homePhrases, phrasePicker } from './words';
 import { feature } from 'topojson-client';
 
 const $ = <T extends HTMLElement = HTMLElement>(sel: string) => document.querySelector<T>(sel)!;
@@ -42,21 +42,34 @@ async function start() {
 
   const world = await loadWorld();
   const isLand = createLandMask(world);
-  const { texture, entries } = buildAtlas(
+  const { maxTextureSize } = renderer.capabilities;
+  const { texture, entries, fontPx } = buildAtlas(
     allPhrases,
-    Math.min(mobile ? 2048 : 4096, renderer.capabilities.maxTextureSize),
+    Math.min(mobile ? 2048 : 4096, maxTextureSize),
+    Math.min(mobile ? 4096 : 6144, maxTextureSize),
     mobile ? 56 : 112,
   );
+  if (import.meta.env.DEV) console.debug(`atlas: ${allPhrases.length} phrases at ${fontPx}px`);
 
-  const toIndexes = (list: string[]) => list.map((p) => allPhrases.indexOf(p));
+  const indexCache = new Map<string[], number[]>();
+  const toIndexes = (list: string[]) => {
+    let indexes = indexCache.get(list);
+    if (!indexes) {
+      indexes = list.map((p) => allPhrases.indexOf(p));
+      indexCache.set(list, indexes);
+    }
+    return indexes;
+  };
   const home = toIndexes(homePhrases);
   const byCountry = feature(world, world.objects.countries).features.map((f) => {
     const code = countryCode(f.properties.name);
-    return code === 'ID' ? home : toIndexes(phrasesFor(code));
+    return code === 'ID' ? () => homePhrases : phrasePicker(code);
   });
   const countryAt = createCountryLookup(world);
-  const choicesAt = (lat: number, lon: number) =>
-    isLand(lat, lon) ? (byCountry[countryAt(lat, lon)] ?? home) : home;
+  const choicesAt = (lat: number, lon: number) => {
+    const picker = isLand(lat, lon) ? byCountry[countryAt(lat, lon)] : undefined;
+    return picker ? toIndexes(picker(lat, lon)) : home;
+  };
   texture.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
 
   const globe = createGlobe(

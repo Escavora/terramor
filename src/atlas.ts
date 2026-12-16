@@ -8,7 +8,7 @@ export type AtlasEntry = {
 };
 
 // Drawn with Canvas2D so the browser does the shaping for Arabic, Devanagari, etc.
-export function buildAtlas(phrases: string[], maxSize: number, maxFontPx: number) {
+export function buildAtlas(phrases: string[], maxWidth: number, maxHeight: number, maxFontPx: number) {
   const canvas = document.createElement('canvas');
   const ctx = canvas.getContext('2d');
   if (!ctx) throw new Error('2D canvas unavailable');
@@ -24,7 +24,7 @@ export function buildAtlas(phrases: string[], maxSize: number, maxFontPx: number
     let y = 0;
     const rects = phrases.map((text) => {
       const w = Math.ceil(ctx.measureText(text).width) + pad * 2;
-      if (x + w > maxSize) {
+      if (x + w > maxWidth) {
         x = 0;
         y += cellH;
       }
@@ -32,9 +32,9 @@ export function buildAtlas(phrases: string[], maxSize: number, maxFontPx: number
       x += w;
       return rect;
     });
-    if (y + cellH > maxSize) continue;
+    if (y + cellH > maxHeight) continue;
 
-    canvas.width = maxSize;
+    canvas.width = maxWidth;
     canvas.height = y + cellH;
     // Resizing a canvas resets its context state.
     ctx.font = fontSpec;
@@ -59,7 +59,7 @@ export function buildAtlas(phrases: string[], maxSize: number, maxFontPx: number
 
     const texture = new CanvasTexture(canvas);
     texture.minFilter = LinearMipmapLinearFilter;
-    return { texture, entries };
+    return { texture, entries, fontPx };
   }
   throw new Error('phrases do not fit in the texture atlas');
 }
